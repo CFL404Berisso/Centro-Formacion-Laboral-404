@@ -670,23 +670,10 @@
                 countdownContainer.style.display = 'none';
             }
 
-            // Mantener el mensaje de inscripción futura (no marcar como abiertas antes del 1/2/2027)
+            // Inscripciones cerradas hasta el 1/2/2027: no habilitar botones
             const mensajeProximamente = document.querySelector('.texto_proximamente');
             if (mensajeProximamente) {
                 mensajeProximamente.textContent = 'Las inscripciones serán por la página web el 1ro de febrero del 2027, a las 00:00hs.';
-            }
-
-            // Habilitar el botón de inscripción
-            const botonInscripcion = document.getElementById('link-inscripcion');
-            if (botonInscripcion) {
-                botonInscripcion.style.cursor = 'pointer';
-                botonInscripcion.href = INSCRIPCION_URL;
-                botonInscripcion.style.pointerEvents = 'auto';
-                const boton = botonInscripcion.querySelector('button.mas_info');
-                if (boton) {
-                    boton.disabled = false;
-                    boton.textContent = 'Inscribirte aquí';
-                }
             }
         }
 
@@ -694,10 +681,13 @@
         const ahora = new Date().getTime();
         const diferencia = fechaObjetivo - ahora;
         
-        if (diferencia <= 0) {
-            // Si ya pasó la fecha, mostrar estado final directamente sin contador
-            activarInscripciones();
-        } else if (document.getElementById('days')) {
+        // Mantener mensaje de inscripción futura; no abrir inscripciones antes del 1/2/2027
+        const mensajeProximamente = document.querySelector('.texto_proximamente');
+        if (mensajeProximamente) {
+            mensajeProximamente.textContent = 'Las inscripciones serán por la página web el 1ro de febrero del 2027, a las 00:00hs.';
+        }
+
+        if (diferencia > 0 && document.getElementById('days')) {
             // Si aún no pasó y el contador está visible, iniciarlo
             actualizarContador();
             intervaloContador = setInterval(actualizarContador, 1000);

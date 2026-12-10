@@ -31,50 +31,46 @@ function actualizarURLInscripcion() {
 
 // Función para actualizar automáticamente los botones de inscripción en las páginas de cursos
 function actualizarBotonesInscripcion() {
-    // Verificar si ya pasó la fecha
+    // Verificar si ya pasó la fecha de apertura 2027
     const ahora = new Date().getTime();
     const diferencia = FECHA_OBJETIVO - ahora;
     
-    // Si ya pasó la fecha, actualizar los botones
-    if (diferencia <= 0) {
-        // Actualizar la URL primero
-        actualizarURLInscripcion();
-        
-        // Buscar todos los botones con clase "mas_info"
-        const botones = document.querySelectorAll('button.mas_info');
-        
-        let algunBotonActualizado = false;
-        
-        botones.forEach(boton => {
-            // Verificar si el botón tiene el texto de "Disponible a partir..."
-            const textoBoton = boton.textContent.trim();
-            if (textoBoton.includes('Disponible a partir del 1ro de Febrero') || 
-                textoBoton.includes('Disponible a partir')) {
-                // Cambiar el texto directamente
-                boton.textContent = 'Inscribite';
-                
-                // Buscar el enlace padre y actualizarlo
-                const enlace = boton.closest('a');
-                if (enlace) {
-                    enlace.href = INSCRIPCION_URL;
-                    enlace.style.cursor = 'pointer';
-                    enlace.style.pointerEvents = 'auto';
-                }
-                
-                // Habilitar el botón si está deshabilitado
-                if (boton.disabled) {
-                    boton.disabled = false;
-                }
-                
-                algunBotonActualizado = true;
-            }
-        });
-        
-        // Si no hay botones para actualizar, no hacer nada (evita loops)
-        return algunBotonActualizado;
+    // Solo abrir si ya llegó el 1/2/2027
+    if (diferencia > 0) {
+        return false;
     }
+
+    // Actualizar la URL primero
+    actualizarURLInscripcion();
     
-    return false;
+    // Buscar todos los botones con clase "mas_info"
+    const botones = document.querySelectorAll('button.mas_info');
+    
+    let algunBotonActualizado = false;
+    
+    botones.forEach(boton => {
+        // Solo activar botones marcados para 2027
+        const textoBoton = boton.textContent.trim();
+        if (textoBoton.includes('1ro de Febrero del 2027') ||
+            textoBoton.includes('1ro de febrero del 2027')) {
+            boton.textContent = 'Inscribite';
+            
+            const enlace = boton.closest('a');
+            if (enlace) {
+                enlace.href = INSCRIPCION_URL;
+                enlace.style.cursor = 'pointer';
+                enlace.style.pointerEvents = 'auto';
+            }
+            
+            if (boton.disabled) {
+                boton.disabled = false;
+            }
+            
+            algunBotonActualizado = true;
+        }
+    });
+    
+    return algunBotonActualizado;
 }
 
 // Contador global invisible que se ejecuta siempre (solo en páginas que no tienen contador visible)
