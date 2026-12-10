@@ -1,5 +1,5 @@
-// Fecha objetivo: 1ro de Febrero de 2026 a las 00:00hs (horario de Argentina UTC-3)
-const FECHA_OBJETIVO = new Date('2026-02-01T00:00:00-03:00').getTime();
+// Fecha objetivo: 1ro de Febrero de 2027 a las 00:00hs (horario de Argentina UTC-3)
+const FECHA_OBJETIVO = new Date('2027-02-01T00:00:00-03:00').getTime();
 
 // URL de WhatsApp (antes de la fecha)
 const URL_WHATSAPP = 'https://api.whatsapp.com/send?phone=5492213192360';

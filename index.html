@@ -132,7 +132,111 @@
         <section class="container_cursos">
 
             <div class="proximamente">
-                <h2 class="texto_proximamente">En los proximos días publicaremos la oferta formativa de los cursos del 2027. Las inscripciones serán por la página el 1ro de febrero del 2027, a las 00:00hs.</h2>
+                <h2 class="texto_proximamente">Las inscripciones serán por la página web el 1ro de febrero del 2027, a las 00:00hs.</h2>
+            </div>
+
+            <div class="cursos">
+                <a href="electricista.html" target="">
+                    <div class="zoom">
+                        <img src="img/2027/ELECTRICISTA.png" alt="" class="imagen_curso">
+                    </div>
+                    <div class="titulo_cursos">
+                        <h2 class="estilo_h2 h">Montador Electricista Domiciliario</h2>
+                        <h3 class="estilo_h3">Duración: 9 meses</h3>
+                        <h2 class="boton_info">+INFO / INSCRIPCIÓN</h2>
+                    </div>
+                </a>
+            </div>
+
+            <div class="cursos">
+                <a href="canista.html" target="">
+                    <div class="zoom">
+                        <img src="img/2027/CAÑISTA.png" alt="" class="imagen_curso">
+                    </div>
+                    <div class="titulo_cursos">
+                        <h2 class="estilo_h2 h">Cañista Montador</h2>
+                        <h3 class="estilo_h3">Duración: 9 meses</h3>
+                        <h2 class="boton_info">+INFO / INSCRIPCIÓN</h2>
+                    </div>
+                </a>
+            </div>
+
+            <div class="cursos">
+                <a href="programador.html" target="">
+                    <div class="zoom">
+                        <img src="img/2027/PROGRAMADOR.png" alt="" class="imagen_curso">
+                    </div>
+                    <div class="titulo_cursos">
+                        <h2 class="estilo_h2 h" style="font-size: large;">Programador con agentes IA</h2>
+                        <h3 class="estilo_h3">Duración: 9 meses</h3>
+                        <h2 class="boton_info">+INFO / INSCRIPCIÓN</h2>
+                    </div>
+                </a>
+            </div>
+
+            <div class="cursos">
+                <a href="herreria.html" target="">
+                    <div class="zoom">
+                        <img src="img/2027/HERRERÍA.png" alt="" class="imagen_curso">
+                    </div>
+                    <div class="titulo_cursos">
+                        <h2 class="estilo_h2 h">Herrero</h2>
+                        <h3 class="estilo_h3">Duración: 9 meses</h3>
+                        <h2 class="boton_info">+INFO / INSCRIPCIÓN</h2>
+                    </div>
+                </a>
+            </div>
+
+            <div class="cursos">
+                <a href="soldadura.html" target="">
+                    <div class="zoom">
+                        <img src="img/2027/SOLDADOR.png" alt="" class="imagen_curso">
+                    </div>
+                    <div class="titulo_cursos">
+                        <h2 class="estilo_h2 h">Soldador</h2>
+                        <h3 class="estilo_h3">Duración: 9 meses</h3>
+                        <h2 class="boton_info">+INFO / INSCRIPCIÓN</h2>
+                    </div>
+                </a>
+            </div>
+
+            <div class="cursos">
+                <a href="marketing.html" target="">
+                    <div class="zoom">
+                        <img src="img/2027/MARKETING.png" alt="" class="imagen_curso">
+                    </div>
+                    <div class="titulo_cursos">
+                        <h2 class="estilo_h2 h" style="font-size: large;">Operador de Herramientas de Marketing y Venta Digital</h2>
+                        <h3 class="estilo_h3">Duración: 4 meses</h3>
+                        <h2 class="boton_info">+INFO / INSCRIPCIÓN</h2>
+                    </div>
+                </a>
+            </div>
+
+            <div class="cursos">
+                <a href="diseno-grafico.html" target="">
+                    <div class="zoom">
+                        <img src="img/2027/DISEÑO-GRÁFICO.png" alt="" class="imagen_curso">
+                    </div>
+                    <div class="titulo_cursos">
+                        <h2 class="estilo_h2 h">Diseño Grafico Orientado a Carteleria</h2>
+                        <h3 class="estilo_h3">Duración: 4 meses</h3>
+                        <h2 class="boton_info">+INFO / INSCRIPCIÓN</h2>
+                    </div>
+                </a>
+            </div>
+
+            <div class="cursos">
+                <a href="impresion3d.html" target="">
+                    <div class="zoom">
+                        <img src="img/2027/3D.png" alt="" class="imagen_curso">
+                    </div>
+                    <div class="titulo_cursos">
+                        <h2 class="estilo_h2 h">Modelado e Impresión 3d</h2>
+                        <h3 class="estilo_h3">Duración: 4 meses</h3>
+                        <h2 class="boton_info">+INFO / INSCRIPCIÓN</h2>
+                    </div>
+                </a>
             </div>
 
             <!-- Oculto: mensaje "Inscripciones abiertas" y botón "Inscribirte aquí"
@@ -569,7 +673,7 @@
             // Cambiar el mensaje
             const mensajeProximamente = document.querySelector('.texto_proximamente');
             if (mensajeProximamente) {
-                mensajeProximamente.textContent = 'En los proximos días publicaremos la oferta formativa de los cursos del 2027. Las inscripciones serán por la página el 1ro de febrero del 2027, a las 00:00hs.';
+                mensajeProximamente.textContent = 'Inscripciones abiertas por la página web.';
                 mensajeProximamente.style.color = 'var(--ligth-blue)';
                 mensajeProximamente.style.fontWeight = '700';
             }
@@ -595,8 +699,8 @@
         if (diferencia <= 0) {
             // Si ya pasó la fecha, mostrar estado final directamente sin contador
             activarInscripciones();
-        } else {
-            // Si aún no pasó, iniciar el contador
+        } else if (document.getElementById('days')) {
+            // Si aún no pasó y el contador está visible, iniciarlo
             actualizarContador();
             intervaloContador = setInterval(actualizarContador, 1000);
         }
