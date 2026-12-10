@@ -670,12 +670,10 @@
                 countdownContainer.style.display = 'none';
             }
 
-            // Cambiar el mensaje
+            // Mantener el mensaje de inscripción futura (no marcar como abiertas antes del 1/2/2027)
             const mensajeProximamente = document.querySelector('.texto_proximamente');
             if (mensajeProximamente) {
-                mensajeProximamente.textContent = 'Inscripciones abiertas por la página web.';
-                mensajeProximamente.style.color = 'var(--ligth-blue)';
-                mensajeProximamente.style.fontWeight = '700';
+                mensajeProximamente.textContent = 'Las inscripciones serán por la página web el 1ro de febrero del 2027, a las 00:00hs.';
             }
 
             // Habilitar el botón de inscripción
